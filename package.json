@@ -1,6 +1,6 @@
 {
   "name": "com.github.jamy4000.codeutils",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "Code Utilities Toolkit",
   "description": "A set of utility classes to help developping games in Unity Engine.",
   "unity": "2022.3",
@@ -26,6 +26,11 @@
       "displayName": "Spatial Partitioning Samples",
       "description": "Simple script demonstrating how to use the Spatial Partitioning scripts.",
       "path": "Samples~/SpatialPartitioning"
+    },
+    {
+      "displayName": "Game FSM Sample",
+      "description": "Game state machine driven by ScriptableObject assets: each asset declares its transitions and creates its own runtime state. Includes a scene with a UI to switch states at runtime.",
+      "path": "Samples~/GameFSM"
     }
   ]
 }

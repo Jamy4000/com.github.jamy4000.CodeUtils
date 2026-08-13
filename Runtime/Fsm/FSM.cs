@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace CodeUtils
+namespace CodeUtils.FiniteStateMachine
 {
     public abstract class FSM<TState, TStateEnum> : System.IDisposable
         where TState : class, IFSMState<TStateEnum>

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace CodeUtils
+namespace CodeUtils.FiniteStateMachine
 {
     public interface IFSMState : System.IDisposable
     {

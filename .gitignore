@@ -67,3 +67,11 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Local-only junction pointing at Samples~ so the Editor compiles the samples while
+# iterating. Unity skips folders ending in '~', so the shipped samples live in Samples~
+# and this link is never committed. Recreate with:
+#   New-Item -ItemType Junction -Path Samples -Target 'Samples~'
+# Remove with 'cmd /c rmdir Samples' (never 'rm -rf', which follows the link).
+/Samples
+/Samples.meta
