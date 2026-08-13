@@ -1,5 +1,17 @@
 # Core Utils Changelog
 
+## 2.0.0
+BREAKING: the FSM no longer starts its default state in the constructor, call Initialize() once the owner is fully constructed
+BREAKING: ResetOnPlayModeAttribute moved from CodeUtils.EditorUtils to CodeUtils, stays Editor-only and compiles out of player builds, usages must be guarded with #if UNITY_EDITOR
+BREAKING: RegisterNewState and UnregisterState return bool and log an error instead of throwing
+Fixed the runtime assembly referencing the Editor-only assembly, which broke player builds
+Fixed the FSM throwing whenever a state could be exited but no transition target accepted entry
+Fixed UnregisterState leaving a dangling subscription that broke the next transition
+Fixed the FSM throwing when updated after Dispose, and made Dispose idempotent
+Fixed an unauthored transition request throwing instead of being rejected
+Added EditMode tests covering the FSM
+GameStateManager no longer exposes its FSM, it raises a StateChanged event instead
+
 ## 1.2.0
 Moved the FSM to its own CodeUtils.FiniteStateMachine namespace
 Added the Game FSM sample, showing the FSM driven by ScriptableObject state assets
