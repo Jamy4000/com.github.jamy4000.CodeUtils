@@ -29,6 +29,7 @@ namespace CodeUtils.FiniteStateMachine.Sample
             }
 
             _fsm = new GameStateFSM(defaultState, states);
+            _fsm.Initialize();
         }
 
         private void Update()
