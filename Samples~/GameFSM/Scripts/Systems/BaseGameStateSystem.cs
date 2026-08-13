@@ -48,9 +48,15 @@ namespace CodeUtils.FiniteStateMachine.Sample
         public virtual bool CanBeEntered() => true;
 
         /// <summary>
-        /// Deliberately gated rather than returning a constant: the FSM only walks its
-        /// transition lists when this is true, and treats "exitable but nowhere to go"
-        /// as an error.
+        /// Deliberately gated rather than returning a constant. Once a state reports it can be
+        /// exited, the FSM moves to the first transition target whose <see cref="CanBeEntered"/>
+        /// returns true — so a state that is always exitable, pointing at targets that are
+        /// always enterable, would transition on the very next late update.
+        /// <para>
+        /// Gating the exit instead of the entry keeps this sample driven by explicit requests.
+        /// A game that wants condition-driven transitions should do the opposite: return true
+        /// here and gate <see cref="CanBeEntered"/> on the target's own conditions.
+        /// </para>
         /// </summary>
         public bool CanBeExited() => _exitAllowed;
 

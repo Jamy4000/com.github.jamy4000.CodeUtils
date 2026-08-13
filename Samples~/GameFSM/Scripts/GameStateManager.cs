@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,9 +17,18 @@ namespace CodeUtils.FiniteStateMachine.Sample
         [SerializeField] private GameStateID _defaultState;
 
         private GameStateFSM _fsm;
-        public GameStateFSM FSM => _fsm;
 
-        public GameStateID CurrentState => _fsm.ActiveState.StateEnum;
+        /// <summary>
+        /// Raised every time a new state starts, including the default state on startup.
+        /// </summary>
+        public event Action<GameStateID> StateChanged;
+
+        /// <summary>
+        /// False when the assigned state data failed validation and no FSM could be built.
+        /// </summary>
+        public bool IsReady => _fsm != null;
+
+        public GameStateID CurrentState => _fsm?.ActiveState != null ? _fsm.ActiveState.StateEnum : _defaultState;
 
         private void Awake()
         {
@@ -29,6 +39,7 @@ namespace CodeUtils.FiniteStateMachine.Sample
             }
 
             _fsm = new GameStateFSM(defaultState, states);
+            _fsm.RegisterStateStartedCallback(OnStateStarted);
             _fsm.Initialize();
         }
 
@@ -44,8 +55,19 @@ namespace CodeUtils.FiniteStateMachine.Sample
 
         private void OnDestroy()
         {
-            _fsm?.Dispose();
-            _fsm = null;
+            if (_fsm != null)
+            {
+                _fsm.UnregisterStateStartedCallback(OnStateStarted);
+                _fsm.Dispose();
+                _fsm = null;
+            }
+
+            StateChanged = null;
+        }
+
+        private void OnStateStarted(GameStateID newState)
+        {
+            StateChanged?.Invoke(newState);
         }
 
         /// <summary>

@@ -1,57 +1,94 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace CodeUtils.FiniteStateMachine.Sample
 {
-    public class UIController : MonoBehaviour
+    /// <summary>
+    /// Drives <see cref="GameStateManager"/> from three buttons and mirrors the active state
+    /// into a label. Talks to the manager's public surface only; the FSM itself stays private.
+    /// </summary>
+    public sealed class UIController : MonoBehaviour
     {
         [SerializeField] private GameStateManager _gameStateManager;
-        [SerializeField] private UnityEngine.UI.Text _currentStateText;
-        [SerializeField] private UnityEngine.UI.Button _playingButton;
-        [SerializeField] private UnityEngine.UI.Button _gameOverButton;
-        [SerializeField] private UnityEngine.UI.Button _pauseButton;
+        [SerializeField] private Text _currentStateText;
+        [SerializeField] private Button _playingButton;
+        [SerializeField] private Button _gameOverButton;
+        [SerializeField] private Button _pauseButton;
 
         private void Awake()
         {
-            _playingButton.onClick.AddListener(() => SetCurrentState(GameStateID.Playing));
-            _gameOverButton.onClick.AddListener(() => SetCurrentState(GameStateID.GameOver));
-            _pauseButton.onClick.AddListener(() => SetCurrentState(GameStateID.Paused));
-        }
-
-        private void Start()
-        {
-            // The manager disables itself when its state data fails validation, in which case
-            // there is no FSM to listen to.
-            if (_gameStateManager == null || _gameStateManager.FSM == null)
+            if (_gameStateManager == null || _currentStateText == null ||
+                _playingButton == null || _gameOverButton == null || _pauseButton == null)
             {
-                Debug.LogError($"{nameof(UIController)} has no usable {nameof(GameStateManager)}.", this);
+                Debug.LogError($"{nameof(UIController)} is missing a serialized reference.", this);
                 enabled = false;
                 return;
             }
 
-            _gameStateManager.FSM.RegisterStateStartedCallback(OnNewStateStarted);
-            OnNewStateStarted(_gameStateManager.CurrentState);
+            // Method groups rather than lambdas, so each listener can be removed individually
+            // instead of clearing listeners the scene may also have assigned.
+            _playingButton.onClick.AddListener(OnPlayingClicked);
+            _gameOverButton.onClick.AddListener(OnGameOverClicked);
+            _pauseButton.onClick.AddListener(OnPauseClicked);
+        }
+
+        private void OnEnable()
+        {
+            _gameStateManager.StateChanged += OnStateChanged;
+            RefreshLabel();
+        }
+
+        private void OnDisable()
+        {
+            _gameStateManager.StateChanged -= OnStateChanged;
+        }
+
+        private void Start()
+        {
+            // Depending on scene load order, OnEnable may have run before the manager's Awake
+            // built its FSM. By Start every Awake has completed.
+            RefreshLabel();
         }
 
         private void OnDestroy()
         {
-            // Destruction order between GameObjects is undefined: the manager may already have
-            // been destroyed and cleared its FSM.
-            if (_gameStateManager != null && _gameStateManager.FSM != null)
-                _gameStateManager.FSM.UnregisterStateStartedCallback(OnNewStateStarted);
+            if (_playingButton != null)
+                _playingButton.onClick.RemoveListener(OnPlayingClicked);
 
-            _playingButton.onClick.RemoveAllListeners();
-            _gameOverButton.onClick.RemoveAllListeners();
-            _pauseButton.onClick.RemoveAllListeners();
+            if (_gameOverButton != null)
+                _gameOverButton.onClick.RemoveListener(OnGameOverClicked);
+
+            if (_pauseButton != null)
+                _pauseButton.onClick.RemoveListener(OnPauseClicked);
         }
+
+        private void OnPlayingClicked() => SetCurrentState(GameStateID.Playing);
+
+        private void OnGameOverClicked() => SetCurrentState(GameStateID.GameOver);
+
+        private void OnPauseClicked() => SetCurrentState(GameStateID.Paused);
 
         private void SetCurrentState(GameStateID newState)
         {
             _gameStateManager.RequestState(newState);
         }
 
-        private void OnNewStateStarted(GameStateID newState)
+        private void OnStateChanged(GameStateID newState)
         {
-            _currentStateText.text = "Current State: " + newState.ToString();
+            SetLabel(newState);
+        }
+
+        private void RefreshLabel()
+        {
+            if (!_gameStateManager.IsReady)
+                return;
+
+            SetLabel(_gameStateManager.CurrentState);
+        }
+
+        private void SetLabel(GameStateID state)
+        {
+            _currentStateText.text = "Current State: " + state.ToString();
         }
     }
 }
