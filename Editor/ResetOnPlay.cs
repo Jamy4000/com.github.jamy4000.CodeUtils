@@ -7,19 +7,8 @@ using UnityEngine;
 
 namespace CodeUtils.EditorUtils
 {
-    [AttributeUsage(AttributeTargets.Class, Inherited = true, AllowMultiple = true)]
-    public sealed class ResetOnPlayModeAttribute : Attribute
-    {
-        /// <summary>
-        /// Method name to be called on Domain Reload, must be static
-        /// </summary>
-        public string ResetMethodName { get; private set; }
-
-        public ResetOnPlayModeAttribute(string resetMethod)
-        {
-            ResetMethodName = resetMethod;
-        }
-    }
+    // ResetOnPlayModeAttribute lives in the runtime assembly (CodeUtils namespace): it is
+    // applied to runtime types, so it cannot sit in an Editor-only assembly.
 
 #if UNITY_EDITOR
     public static class DomainReloadGuard

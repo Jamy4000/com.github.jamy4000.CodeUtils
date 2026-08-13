@@ -2,8 +2,7 @@
     "name": "jamy4000.CodeUtils.Samples",
     "rootNamespace": "",
     "references": [
-        "GUID:2643c6e5172404f4aaf9ef2dfb01d383",
-        "GUID:f74a3be7836a38743947a76fe4fec0db"
+        "GUID:2643c6e5172404f4aaf9ef2dfb01d383"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

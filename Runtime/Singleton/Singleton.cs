@@ -1,11 +1,11 @@
-using UnityEditor;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace CodeUtils
 {
-#if UNITY_EDITOR
-    [EditorUtils.ResetOnPlayMode(resetMethod: "ResetStaticState")]
-#endif
+    [ResetOnPlayMode(resetMethod: "ResetStaticState")]
     public abstract class Singleton<T> : MonoBehaviour
         where T : MonoBehaviour
     {
