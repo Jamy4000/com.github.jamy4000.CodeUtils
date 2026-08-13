@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 
 namespace CodeUtils
@@ -10,9 +11,13 @@ namespace CodeUtils
     /// <c>CodeUtils.EditorUtils.DomainReloadGuard</c>, which lives in the Editor assembly.
     /// </para>
     /// <para>
-    /// This attribute lives in the runtime assembly on purpose: it is applied to runtime
-    /// types, and a runtime assembly cannot reference an Editor-only one without breaking
-    /// player builds.
+    /// Editor-only: the whole file is compiled out of player builds, so nothing here ships.
+    /// It still has to live in the runtime assembly rather than the Editor one, because it is
+    /// applied to runtime types and a runtime assembly cannot reference an Editor-only
+    /// assembly without breaking player builds.
+    /// </para>
+    /// <para>
+    /// Every usage must therefore be guarded with <c>#if UNITY_EDITOR</c> as well.
     /// </para>
     /// </summary>
     [AttributeUsage(AttributeTargets.Class, Inherited = true, AllowMultiple = true)]
@@ -29,3 +34,4 @@ namespace CodeUtils
         }
     }
 }
+#endif

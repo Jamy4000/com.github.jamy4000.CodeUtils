@@ -5,7 +5,9 @@ using UnityEditor;
 
 namespace CodeUtils
 {
+#if UNITY_EDITOR
     [ResetOnPlayMode(resetMethod: "ResetStaticState")]
+#endif
     public abstract class Singleton<T> : MonoBehaviour
         where T : MonoBehaviour
     {
