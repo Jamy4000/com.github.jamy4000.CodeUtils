@@ -20,7 +20,6 @@ This is a simple library I am maintaining with all the code utils I have used, a
 - EnumProperty Drawer
 - InterfaceProperty Drawer
 - ReadOnly Attribute
-- ResetOnPlay Attribute, to help with disabling Domain Reload
 
 ## Installation
 

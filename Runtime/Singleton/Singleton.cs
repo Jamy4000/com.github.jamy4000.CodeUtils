@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -5,10 +6,8 @@ using UnityEditor;
 
 namespace CodeUtils
 {
-#if UNITY_EDITOR
-    [ResetOnPlayMode(resetMethod: "ResetStaticState")]
-#endif
-    public abstract class Singleton<T> : MonoBehaviour
+    [AutoStaticsCleanup]
+    public abstract partial class Singleton<T> : MonoBehaviour
         where T : MonoBehaviour
     {
         public delegate void OnInitialiseCallback(T singleton);
@@ -22,12 +21,6 @@ namespace CodeUtils
         }
 
         protected virtual bool Persistent => false;
-
-        protected static void ResetStaticState()
-        {
-            s_Instance = null;
-            s_InitialisationCallback = null;
-        }
 
         public static T Instance => s_Instance;
         private static OnInitialiseCallback s_InitialisationCallback;
