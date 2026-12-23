@@ -1,9 +1,9 @@
 {
   "name": "com.github.jamy4000.codeutils",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "displayName": "Code Utilities Toolkit",
   "description": "A set of utility classes to help developping games in Unity Engine.",
-  "unity": "2022.3",
+  "unity": "6000.7",
   "unityRelease": "0f1",
   "documentationUrl": "https://github.com/Jamy4000/com.jamy4000.CodeUtils#readme",
   "changelogUrl": "https://github.com/Jamy4000/com.jamy4000.CodeUtils/blob/main/CHANGELOG.md",

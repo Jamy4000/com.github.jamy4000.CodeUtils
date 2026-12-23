@@ -1,5 +1,12 @@
 # Core Utils Changelog
 
+## 3.0.0
+BREAKING: requires Unity 6000.7 or newer
+BREAKING: removed ResetOnPlayModeAttribute and its Editor handler, use Unity's AutoStaticsCleanup instead
+BREAKING: removed Singleton.ResetStaticState
+Singleton, GameUpdater and MessagingSystem now reset their static state through AutoStaticsCleanup
+Marked the FSM with NoAutoStaticsCleanup, its only static is an immutable comparer
+
 ## 2.0.0
 BREAKING: the FSM no longer starts its default state in the constructor, call Initialize() once the owner is fully constructed
 BREAKING: ResetOnPlayModeAttribute moved from CodeUtils.EditorUtils to CodeUtils, stays Editor-only and compiles out of player builds, usages must be guarded with #if UNITY_EDITOR
