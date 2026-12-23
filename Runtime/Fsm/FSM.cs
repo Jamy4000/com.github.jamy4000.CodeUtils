@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace CodeUtils.FiniteStateMachine
 {
+    [NoAutoStaticsCleanup]
     public abstract class FSM<TState, TStateEnum> : System.IDisposable
         where TState : class, IFSMState<TStateEnum>
         where TStateEnum : struct, System.Enum

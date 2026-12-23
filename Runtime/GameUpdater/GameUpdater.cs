@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace CodeUtils
@@ -7,7 +8,8 @@ namespace CodeUtils
     /// Catch the Unity Messages and call the corresponding method in the GameUpdateScheduler.
     /// This is mostly a MonoBehaviour facade for our deeper logic stored in the GameUpdateScheduler.
     /// </summary>
-    public sealed class GameUpdater : MonoBehaviour
+    [AutoStaticsCleanup]
+    public sealed partial class GameUpdater : MonoBehaviour
     {
         // Singleton pattern, but we hide the instance; no other class should access this.
         private static GameUpdater _instance;

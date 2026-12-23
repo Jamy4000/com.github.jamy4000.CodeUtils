@@ -1,8 +1,10 @@
 ﻿using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 
 namespace CodeUtils
 {
-    public static class MessagingSystem<T>
+    [AutoStaticsCleanup]
+    public static partial class MessagingSystem<T>
     {
         private static readonly List<ISubscriber<T>> _subscribers = new List<ISubscriber<T>>();
 
